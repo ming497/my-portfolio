@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>URL Form</title>
+</head>
+<body style="text-align: center; padding-top: 50px;">
+
+    <h2>Enter Website</h2>
+    <!-- Simple Input at Button -->
+    <input type="text" id="userInput" placeholder="google.com">
+    <button onclick="openLink()">Go</button>
+    
+    <br><br>
+    <a href="index.html">Back</a>
+
+    <script>
+        function openLink() {
+            // STEP 1: Kunin ang tinype ni user
+            var url = document.getElementById("userInput").value;
+
+            // STEP 2: Check kung walang "https://"
+            // Ang "!" means HINDI. So kung HINDI nagstart sa http...
+            if (!url.startsWith("http")) {
+                url = "https://" + url; // ...dagdagan natin.
+            }
+
+            // STEP 3: Pumunta sa link
+            window.location.href = url;
+        }
+    </script>
+
+</body>
+</html>
